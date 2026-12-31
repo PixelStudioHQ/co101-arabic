@@ -21,7 +21,7 @@ svg:not(.flow){width:22px;height:22px;flex:none;fill:none;stroke:currentColor;st
 .wrap{max-width:720px;margin:auto;padding-inline:max(24px,env(safe-area-inset-left)) max(24px,env(safe-area-inset-right))}
 header{position:sticky;top:0;z-index:5;background:var(--bg);padding-top:env(safe-area-inset-top)}header .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px}
 h1 a,.more{display:flex;align-items:center;gap:6px;min-height:44px}h1 bdi{color:var(--ac)}.more{font-weight:700;font-size:17px;color:var(--mut);padding-inline:12px;margin-inline-end:-12px}
-main.wrap{display:flow-root;padding-top:var(--s2);padding-bottom:var(--s4)}body:has(.dock:not([hidden])) main.wrap{padding-bottom:140px}
+main.wrap{display:flow-root;padding-top:var(--s2);padding-bottom:var(--s4)}
 main>h2{margin-bottom:var(--s3)}
 
 /* the dock: the main button is always here */
@@ -156,10 +156,18 @@ textarea.inp{resize:vertical;display:block}
 /* levels and key words */
 .lvl{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;margin-bottom:-8px}.lvl b{font-size:16px;color:var(--ac)}.lvl .b{padding-inline:0;min-height:44px;font-size:16px;white-space:nowrap}
 .wc{display:grid;gap:16px;justify-items:start}.wc .low{width:100%}.wc .low:empty{display:none}.kws{list-style:none;padding:0;margin:0;display:grid;gap:10px}.kws li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;line-height:1.75}.kws b{font-size:16px}.kws .ok b,.kwd.ok{color:var(--ok)}.kws .no b,.kwd.no{color:var(--no)}
+
+body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+main.wrap{width:100%;margin-block:0}
+.design-credit{width:100%;display:flex;align-items:center;justify-content:center;gap:14px;max-width:420px;margin:auto auto 0;padding:10px 24px calc(26px + env(safe-area-inset-bottom));color:var(--mut);font-size:14px}
+.design-credit::before,.design-credit::after{content:"";height:1px;flex:1;background:var(--line)}
+.design-credit strong{color:var(--ink);margin-inline-start:3px}
+.dock:not([hidden]) + .design-credit{padding-bottom:calc(140px + env(safe-area-inset-bottom))}
 </style></head><body>
 <a class="skip" href="#">روح للمحتوى</a><header><div class="wrap"><h1><a href="#"><bdi dir="ltr">CO101</bdi> الانترو</a></h1><a class="more" href="#more">أدوات</a></div></header>
 <main class="wrap" tabindex="-1"><noscript>الصفحة تحتاج JavaScript عشان تشتغل.</noscript></main>
 <footer class="dock" hidden><div class="wrap"></div></footer>
+<footer class="design-credit"><span>تصميم <strong>محمد سامي</strong></span></footer>
 <script>/* Small C++ interpreter: the subset used in the lecture. Runs a program and records a step-by-step trace. */
 class CErr extends Error{constructor(m,line,kind){super(m);this.line=line;this.kind=kind||'compile'}}
 const CPP=(()=>{
